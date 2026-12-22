@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data: https://lhqipelpsshdxiamhnwy.supabase.co; media-src https://lhqipelpsshdxiamhnwy.supabase.co; connect-src 'self' blob: https://lhqipelpsshdxiamhnwy.supabase.co; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<title>New Level Comfort Group: сначала 3D, потом стройка</title>
+<meta name="description" content="Показываем проект в 3D до начала стройки: зайдите внутрь, посмотрите каркас и размеры. Construction you can walk through in 3D before it is built.">
+<meta name="theme-color" content="#121A2B">
+<meta property="og:type" content="website">
+<meta property="og:title" content="New Level Comfort Group">
+<meta property="og:description" content="Сначала 3D. Потом стройка. See it in 3D, then we build it.">
+<meta property="og:image" content="https://gairat86.github.io/new-level-comfort-group/share.jpg">
+<meta property="og:url" content="https://gairat86.github.io/new-level-comfort-group/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://gairat86.github.io/new-level-comfort-group/">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preload" href="fonts/sofia-xc-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<a class="skip" href="#works" data-t="skip">К работам</a>
+<header class="top">
+ <a class="brand" href="#top" aria-label="New Level Comfort Group">
+  <svg viewBox="0 0 52 44" width="46" height="40" fill="none" stroke="#D8BB7A" stroke-width="2.6" aria-hidden="true"><path d="M1 40Q25 34 51 40M10 38V25L20 18V37M20 18V10L30 3V37M30 3L36 6V15L44 19V38M36 15V37"/></svg>
+  <span>New Level<br>Comfort Group</span>
+ </a>
+ <nav>
+  <div class="lang" role="group" aria-label="Язык / Language"><button type="button" data-lang="ru">RU</button><button type="button" data-lang="en">EN</button></div>
+  <a class="login" href="app/" data-t="login">Вход</a>
+ </nav>
+</header>
+
+<main id="top">
+ <section id="build" aria-labelledby="h1">
+  <div class="stage">
+   <picture><source media="(min-width:860px)" srcset="poster-wide.jpg"><img id="poster" src="poster.jpg" alt=""></picture>
+   <canvas id="scene" aria-hidden="true"></canvas>
+   <div class="hero" id="hero">
+    <h1 id="h1"><span data-t="h1a">Сначала 3D.</span> <span data-t="h1b">Потом стройка.</span></h1>
+    <p data-t="lead">Проектируем и строим. Вы видите каждую доску ещё до первого гвоздя.</p>
+    <div class="acts"><a class="btn main" href="view.html?m=kitchen" data-t="walk">Зайти внутрь</a><a class="btn" href="#works" data-t="toWorks">Смотреть работы</a></div>
+   </div>
+   <div class="caption" id="caption" hidden>
+    <div class="ticks" id="ticks" aria-hidden="true"></div>
+    <div class="cap-text"><h2 id="capTitle"></h2><p id="capNote"></p></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="inside">
+  <h2 data-t="insideH">Разберите эту кухню до последней доски</h2>
+  <div class="inside-body">
+   <p data-t="insideP">Кухня-коптильня 16×12 футов. Откройте её и пройдите внутрь пальцем по экрану. Снимите обшивку и посмотрите каркас. Включите размеры или пошаговую сборку.</p>
+   <a class="btn main" href="view.html?m=kitchen" data-t="open3d">Открыть 3D-модель</a>
+  </div>
+ </section>
+
+ <section id="works" class="works" hidden>
+  <h2 data-t="worksH">Наши работы</h2>
+  <div id="worksList"></div>
+ </section>
+
+ <section class="how">
+  <h2 data-t="howH">Стройка в вашем телефоне</h2>
+  <ul>
+   <li><b data-t="how1">До начала</b><span data-t="how1p">Смотрите проект в 3D и ходите по нему, как по готовому дому.</span></li>
+   <li><b data-t="how2">Во время стройки</b><span data-t="how2p">Открываете приложение и видите фото и видео со своего объекта.</span></li>
+   <li><b data-t="how3">Только ваше</b><span data-t="how3p">Вход заказчика открывает его собственный объект и ничей другой.</span></li>
+  </ul>
+ </section>
+
+ <section id="contacts" class="contacts" hidden>
+  <h2 data-t="contactsH">Расскажите, что хотите построить</h2>
+  <div id="contactList"></div>
+ </section>
+</main>
+<footer><span>New Level Comfort Group</span><a href="app/" data-t="loginLong">Вход для клиентов и команды</a></footer>
+<noscript><style>#caption{display:none}</style></noscript>
+</body>
+</html>
