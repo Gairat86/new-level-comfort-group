@@ -49,7 +49,11 @@ function onScroll() {
 }
 function label() { const s = scene?.stages[shown]; if (!s) return; $('capTitle').textContent = s[lang]; $('capNote').textContent = s['n' + lang] || ''; }
 
-for (const b of document.querySelectorAll('[data-lang]')) b.onclick = () => { setLang(b.dataset.lang); applyLang(); drawSite(); label(); };
-applyLang(); drawSite(); void loadSite(); onScroll(); addEventListener('scroll', onScroll, { passive: true });
+// Небо, свет в окнах, цвет текста и приветствие идут по часам посетителя.
+function clock() { const n = NLCGTime.now(); document.documentElement.dataset.time = n.look; $('now').textContent = `${t('hello_' + n.hello)}, ${n.clock}`; scene?.time(n.phase); }
+setInterval(clock, NLCGTime.demo ? 50 : 20000);
+
+for (const b of document.querySelectorAll('[data-lang]')) b.onclick = () => { setLang(b.dataset.lang); applyLang(); drawSite(); label(); clock(); };
+applyLang(); drawSite(); clock(); void loadSite(); onScroll(); addEventListener('scroll', onScroll, { passive: true });
 // 3D грузится после текста; если телефон не умеет WebGL, остаётся картинка.
-import('./scene.js').then(m => m.start($('scene'), () => $('poster').classList.add('gone'))).then(s => { scene = s; addEventListener('resize', () => { s.resize(); onScroll(); }); onScroll(); }).catch(e => { console.warn('3D', e); build.style.height = '100svh'; });
+import('./scene.js').then(m => m.start($('scene'), () => $('poster').classList.add('gone'))).then(s => { scene = s; clock(); addEventListener('resize', () => { s.resize(); onScroll(); }); onScroll(); }).catch(e => { console.warn('3D', e); build.style.height = '100svh'; });

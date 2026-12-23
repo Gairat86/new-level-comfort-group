@@ -21,11 +21,18 @@ p{margin:0;text-wrap:pretty}img,video,canvas{display:block}a{color:inherit}[hidd
 
 #build{height:900svh;background:var(--night)}
 .stage{position:sticky;top:0;height:100svh;min-height:520px;overflow:hidden;background:var(--night)}
-#poster,#scene{position:absolute;inset:0;width:100%;height:100%}#poster{object-fit:cover;transition:opacity .8s}#poster.gone{opacity:0}
+#poster,#scene{position:absolute;inset:0;width:100%;height:100%}#poster{background:center/cover no-repeat;transition:opacity .8s}#poster.gone{opacity:0}
+[data-time=night] #poster{background-image:url(poster-night.jpg)}
+[data-time=dawn] #poster{background-image:url(poster-dawn.jpg)}
+[data-time=day] #poster{background-image:url(poster-day.jpg)}
+[data-time=dusk] #poster{background-image:url(poster-dusk.jpg)}
+@media(min-width:860px){[data-time=night] #poster{background-image:url(poster-night-wide.jpg)}[data-time=dawn] #poster{background-image:url(poster-dawn-wide.jpg)}[data-time=day] #poster{background-image:url(poster-day-wide.jpg)}[data-time=dusk] #poster{background-image:url(poster-dusk-wide.jpg)}}
 .hero{position:absolute;inset:auto 0 0;padding:0 var(--pad) calc(28px + env(safe-area-inset-bottom));color:#fff}
 .hero h1{font-size:clamp(3.4rem,16.5vw,6rem);max-width:9ch}
 .hero h1 span{display:block}
 .hero p{margin-top:16px;max-width:34ch;font-size:clamp(18px,2.2vw,22px);line-height:1.4;color:#DDE4F0}
+.hero{transition:color .6s}.hero .now{margin:0 0 14px;font-weight:600;font-variant-numeric:tabular-nums}
+[data-time=day] .hero{color:var(--ink)}[data-time=day] .hero p{color:#2C3850}
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border-radius:8px;border:2px solid currentColor;text-decoration:none;font-weight:700;font-size:18px;transition:transform .25s var(--out),background-color .2s}
 .btn.main{background:var(--orange);border-color:var(--orange);color:var(--orange-ink)}.btn:hover{transform:translateY(-2px)}.btn.main:hover{background:#FF8149;border-color:#FF8149}.btn:active{transform:scale(.98)}
